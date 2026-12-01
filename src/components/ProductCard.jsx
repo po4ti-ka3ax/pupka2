@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import AddToCartButton from './AddToCartButton';
+import StockEditor from './StockEditor';
 
-export default function ProductCard({ product, onDelete, featured }) {
+// onStockSaved передаётся только владельцу товара (или админу) — тогда видно редактор остатка
+export default function ProductCard({ product, onDelete, onStockSaved, featured }) {
   return (
     <article
       className={featured ? 'card card--featured' : 'card'}
@@ -23,6 +25,7 @@ export default function ProductCard({ product, onDelete, featured }) {
       </button> */}
 
       <AddToCartButton product={product} /> 
+      {onStockSaved && <StockEditor product={product} onSaved={onStockSaved} />}
       {onDelete && (
         <button type="button" className="danger" onClick={() => onDelete(product)}>
           Удалить

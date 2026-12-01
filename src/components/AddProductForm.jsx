@@ -15,7 +15,8 @@ export default function AddProductForm({ onAdded }) {
     try {
       const product = await apiFetch('/products', {
         method: 'POST',
-        body: JSON.stringify({ ...data, price: Number(data.price) }),
+        // числа — числами: zod на сервере ждёт number, а FormData даёт строки
+        body: JSON.stringify({ ...data, price: Number(data.price), stock: Number(data.stock) }),
       });
       onAdded?.(product); // сообщаем App о новом товаре
       form.reset();
@@ -43,6 +44,10 @@ export default function AddProductForm({ onAdded }) {
 
       <label htmlFor="product-unit">Единица</label>
       <input id="product-unit" name="unit" placeholder="Единица (кг, л)" defaultValue="кг" />
+
+      {/* остаток на складе (ЛР13); владельца (farmer_id) сервер берёт из токена */}
+      <label htmlFor="product-stock">Остаток, шт.</label>
+      <input id="product-stock" name="stock" type="number" min="0" step="1" defaultValue="0" required />
 
       {errors.length > 0 && (
         <div role="alert" className="error">

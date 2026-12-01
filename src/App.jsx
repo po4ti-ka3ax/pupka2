@@ -23,6 +23,10 @@ function App() {
   const { user, logout } = useAuth();
   const { pathname } = useLocation();
   const canManage = PRODUCT_MANAGERS.includes(user?.role);
+  const isAdmin = user?.role === "admin";
+  // остаток меняет владелец товара (farmer_id) или админ; сервер проверяет то же самое
+  const canEditStock = (product) =>
+    isAdmin || (user?.role === "farmer" && product.farmer_id === user.id);
 
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -83,7 +87,10 @@ function App() {
         <div className="product-grid">
           {filteredProducts.map((product) => (
             <ProductCard
-              onDelete={canManage ? handleDelete : undefined}
+              onDelete={isAdmin ? handleDelete : undefined} // удалять товары сервер разрешает только админу
+              onStockSaved={canEditStock(product)
+                ? (updated) => setProducts((list) => list.map((p) => (p.id === updated.id ? updated : p)))
+                : undefined}
               key={product.id}
               product={product}
               featured={product.id === "1"}
