@@ -1,5 +1,4 @@
-import { render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { screen } from '@testing-library/react';
 import { http, HttpResponse, delay } from 'msw';
 import { server } from '../test/server';
 import { renderWithProviders } from '../test/utils';
@@ -23,12 +22,9 @@ function mockFetch(body, status = 200) {
   );
 }
 
+// renderWithProviders: роутер + AuthProvider + CartProvider (кнопке «В корзину» нужна корзина)
 function renderCatalog() {
-  return render(
-    <MemoryRouter>
-      <Catalog />
-    </MemoryRouter>,
-  );
+  return renderWithProviders(<Catalog />);
 }
 
 describe('Catalog', () => {

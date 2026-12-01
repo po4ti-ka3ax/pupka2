@@ -1,19 +1,29 @@
-function Header({ cartCount = 0 }) {
+import { Link } from "react-router-dom";
+import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext.jsx";
+
+function Header() {
+  const { count } = useCart();
+  const { user } = useAuth();
+
   return (
     <header className="site-header">
-      <a href="#" className="logo">🌾 АгроМаркет</a>
- 
+      <Link to="/" className="logo">🌾 АгроМаркет</Link>
+
       <nav>
         <ul className="nav-links">
-          <li><a href="#catalog">Каталог</a></li>
-          <li><a href="#delivery">Доставка</a></li>
-          <li><a href="#contact">Контакты</a></li>
+          <li><a href="/#catalog">Каталог</a></li>
+          <li><a href="/#delivery">Доставка</a></li>
+          <li><a href="/#contact">Контакты</a></li>
+          {user && <li><Link to="/orders">Мои заказы</Link></li>}
+          {/* покупателю ссылка не нужна: сервер всё равно ответит 403 */}
+          {user?.role === "farmer" && <li><Link to="/farmer/orders">Заказы на мои товары</Link></li>}
         </ul>
       </nav>
- 
-      <div className="cart">🛒 Корзина: {cartCount}</div>
+
+      <Link to="/cart">Корзина ({count})</Link>
     </header>
   );
 }
- 
+
 export default Header;

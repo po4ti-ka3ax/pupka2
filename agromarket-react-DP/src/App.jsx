@@ -10,6 +10,10 @@ import ContactForm from "./components/ContactForm";
 import ProductPage from "./pages/ProductPage.jsx";
 import { API_URL, apiFetch } from "./api.js";
 import { useAuth } from "./context/AuthContext.jsx";
+import CartPage from "./pages/CartPage.jsx";
+import OrdersPage from "./pages/OrdersPage.jsx";
+import IncomingOrdersPage from "./pages/IncomingOrdersPage.jsx";
+import { useCart } from "./context/CartContext.jsx";
 
 // Кто может добавлять и удалять товары (права всё равно проверяет сервер)
 const PRODUCT_MANAGERS = ["farmer", "admin"];
@@ -19,12 +23,16 @@ function App() {
   const { user, logout } = useAuth();
   const { pathname } = useLocation();
   const canManage = PRODUCT_MANAGERS.includes(user?.role);
+  const isAdmin = user?.role === "admin";
+  // остаток меняет владелец товара (farmer_id) или админ; сервер проверяет то же самое
+  const canEditStock = (product) =>
+    isAdmin || (user?.role === "farmer" && product.farmer_id === user.id);
 
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [cartCount, setCartCount] = useState(0);
   const [searchTerm, setSearchTerm] = useState("");
+  const { count: cartCount } = useCart(); // корзина теперь в CartContext
 
   useEffect(() => {
     async function loadProducts() {
@@ -42,10 +50,6 @@ function App() {
 
     loadProducts();
   }, []);
-
-  const handleAddToCart = () => {
-    setCartCount((count) => count + 1);
-  };
 
   async function handleDelete(product) {
     try {
@@ -83,8 +87,10 @@ function App() {
         <div className="product-grid">
           {filteredProducts.map((product) => (
             <ProductCard
-              onAdd={handleAddToCart}
-              onDelete={canManage ? handleDelete : undefined}
+              onDelete={isAdmin ? handleDelete : undefined} // удалять товары сервер разрешает только админу
+              onStockSaved={canEditStock(product)
+                ? (updated) => setProducts((list) => list.map((p) => (p.id === updated.id ? updated : p)))
+                : undefined}
               key={product.id}
               product={product}
               featured={product.id === "1"}
@@ -126,11 +132,14 @@ function App() {
           )}
         </div>
 
-        <Header cartCount={cartCount} />
+        <Header />
 
         <main className="page">
           <Routes>
             <Route path="/products/:id" element={<ProductPage />} />
+            <Route path="/cart" element={<CartPage />} />
+            <Route path="/orders" element={<OrdersPage />} />
+            <Route path="/farmer/orders" element={<IncomingOrdersPage />} />
             <Route path="*" element={home} />
           </Routes>
         </main>
