@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
+import AddToCartButton from './AddToCartButton';
+import StockEditor from './StockEditor';
 
-export default function ProductCard({ product, onAdd, onDelete, featured }) {
-  const isOutOfStock = product.stock === 0 || product.quantity === 0;
-
+// onStockSaved передаётся только владельцу товара (или админу) — тогда видно редактор остатка
+export default function ProductCard({ product, onDelete, onStockSaved, featured }) {
   return (
     <article
       className={featured ? 'card card--featured' : 'card'}
@@ -15,13 +16,16 @@ export default function ProductCard({ product, onAdd, onDelete, featured }) {
       </h3>
       {product.category && <p className="category">{product.category}</p>}
       <p>{product.price} тг</p>
-      {isOutOfStock && <p className="out-of-stock">Нет в наличии</p>}
-      <button
+      {/* «Нет в наличии» теперь показывает сама кнопка (AddToCartButton) */}
+      {/* <button
         onClick={() => onAdd && onAdd(product)}
         disabled={isOutOfStock}
       >
         В корзину
-      </button>
+      </button> */}
+
+      <AddToCartButton product={product} /> 
+      {onStockSaved && <StockEditor product={product} onSaved={onStockSaved} />}
       {onDelete && (
         <button type="button" className="danger" onClick={() => onDelete(product)}>
           Удалить
