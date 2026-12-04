@@ -13,6 +13,7 @@ function Header() {
       <nav>
         <ul className="nav-links">
           <li><a href="/#catalog">Каталог</a></li>
+          <li><Link to="/farmers">Фермеры</Link></li>
           <li><a href="/#delivery">Доставка</a></li>
           <li><a href="/#contact">Контакты</a></li>
           {user && <li><Link to="/orders">Мои заказы</Link></li>}

@@ -44,6 +44,7 @@ function ProductDetails({ id }) {
             {product.price} тг{product.unit ? ` / ${product.unit}` : ''}
           </p>
           {product.description && <p>{product.description}</p>}
+          {product.farmer_id && <Link to={`/farmers/${product.farmer_id}`}>Страница фермера →</Link>}
         </>
       )}
     </section>
