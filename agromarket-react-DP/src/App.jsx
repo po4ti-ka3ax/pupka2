@@ -13,6 +13,8 @@ import { useAuth } from "./context/AuthContext.jsx";
 import CartPage from "./pages/CartPage.jsx";
 import OrdersPage from "./pages/OrdersPage.jsx";
 import IncomingOrdersPage from "./pages/IncomingOrdersPage.jsx";
+import FarmersPage from "./pages/FarmersPage.jsx";
+import FarmerPage from "./pages/FarmerPage.jsx";
 import { useCart } from "./context/CartContext.jsx";
 
 // Кто может добавлять и удалять товары (права всё равно проверяет сервер)
@@ -140,6 +142,8 @@ function App() {
             <Route path="/cart" element={<CartPage />} />
             <Route path="/orders" element={<OrdersPage />} />
             <Route path="/farmer/orders" element={<IncomingOrdersPage />} />
+            <Route path="/farmers" element={<FarmersPage />} />
+            <Route path="/farmers/:id" element={<FarmerPage />} />
             <Route path="*" element={home} />
           </Routes>
         </main>

@@ -180,3 +180,64 @@ img {
   border-radius: 6px;
   font: inherit;
 }
+
+/* ===== ЛР14: страница фермера ===== */
+.farmer-list,
+.review-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+}
+
+.farmer-list {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.rating {
+    color: #b7791f;
+    font-weight: 600;
+}
+
+.rating--empty {
+    color: #777;
+    font-weight: normal;
+}
+
+.category-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.category-filter button {
+    padding: 6px 12px;
+    border: 1px solid #2e7d32;
+    border-radius: 16px;
+    background: #fff;
+    color: #2e7d32;
+    cursor: pointer;
+}
+
+.category-filter button[aria-pressed="true"] {
+    background: #2e7d32;
+    color: #fff;
+}
+
+.review {
+    padding: 12px 16px;
+    background: #fff;
+    border: 1px solid #dfe6dc;
+    border-radius: 10px;
+}
+
+.review p {
+    margin: 6px 0 0;
+}
+
+.review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 480px;
+}
